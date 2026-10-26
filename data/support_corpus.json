@@ -1,0 +1,317 @@
+[
+  {
+    "id": "FAQ-001",
+    "title": "How do I reset my password?",
+    "body": "Open the Sign in page, select Forgot password, and enter the email address linked to your Northstar account. We send a reset link within a few minutes. If you do not receive it, check spam folders and confirm the email is associated with the correct workspace.",
+    "category": "account",
+    "last_updated": "2026-09-11"
+  },
+  {
+    "id": "FAQ-002",
+    "title": "I forgot my login password",
+    "body": "Use the password reset flow from the sign in page. The link expires after 30 minutes for security. If the reset link is expired, request a new one and make sure to use the exact email address tied to your account.",
+    "category": "account",
+    "last_updated": "2026-09-18"
+  },
+  {
+    "id": "FAQ-003",
+    "title": "How do I change my profile email address?",
+    "body": "Go to Settings > Account > Email, update the address, and confirm it through the verification email. The old email remains active until verification is complete, and you may be prompted to sign in again for security.",
+    "category": "account",
+    "last_updated": "2026-07-02"
+  },
+  {
+    "id": "FAQ-004",
+    "title": "How do I invite team members to my workspace?",
+    "body": "Open the workspace members page, select Invite member, and enter the email address. You can choose a role such as Viewer, Member, or Admin. Invited users receive an email with an invite link and must accept it before accessing the workspace.",
+    "category": "team",
+    "last_updated": "2026-08-08"
+  },
+  {
+    "id": "FAQ-005",
+    "title": "How can I remove someone from a project?",
+    "body": "Navigate to the project, open Members, and choose Remove access for that person. If the user is a workspace admin, they can only be removed by another workspace admin or by billing owner permissions.",
+    "category": "team",
+    "last_updated": "2026-08-21"
+  },
+  {
+    "id": "FAQ-006",
+    "title": "Why can I not accept an invite?",
+    "body": "Invite links expire after 7 days. If the link has expired, ask a workspace admin to resend the invite. Also confirm the person clicking the link is signed in with the same email address used during the invitation.",
+    "category": "account",
+    "last_updated": "2026-07-21"
+  },
+  {
+    "id": "FAQ-007",
+    "title": "How do I create a new project?",
+    "body": "From the dashboard, select New Project, choose a template if desired, name the project, and set the team. Projects can be created from scratch or from a template that includes tasks, labels, and milestones.",
+    "category": "projects",
+    "last_updated": "2026-09-02"
+  },
+  {
+    "id": "FAQ-008",
+    "title": "How do I duplicate an existing project?",
+    "body": "Open the project menu and choose Duplicate. You can copy tasks, comments, and attachments depending on your plan. The duplicate inherits the same team and labels, and you can rename it immediately after creation.",
+    "category": "projects",
+    "last_updated": "2026-08-13"
+  },
+  {
+    "id": "FAQ-009",
+    "title": "How do I archive a project?",
+    "body": "Open the project settings, select Archive Project, and confirm. Archived projects remain searchable but are removed from the active project list until restored by a workspace admin.",
+    "category": "projects",
+    "last_updated": "2026-06-15"
+  },
+  {
+    "id": "FAQ-010",
+    "title": "What is the difference between a project and a workspace?",
+    "body": "A workspace is the top-level container for teams, members, and billing. A project is a unit of work inside a workspace, with tasks, milestones, comments, and files. You can have many projects in one workspace.",
+    "category": "projects",
+    "last_updated": "2026-09-01"
+  },
+  {
+    "id": "FAQ-011",
+    "title": "How do I create a task?",
+    "body": "Select Add Task from the project view, enter a title, assign a due date, and optionally add labels, priority, and a description. Tasks can be created from the board, list, or calendar view.",
+    "category": "tasks",
+    "last_updated": "2026-08-29"
+  },
+  {
+    "id": "FAQ-012",
+    "title": "How do I assign a task to someone?",
+    "body": "Open the task details and choose Assignee. Select a teammate from the workspace members list, or use the quick action from the task card in board or list view. Only users with access to the project can be assigned.",
+    "category": "tasks",
+    "last_updated": "2026-07-30"
+  },
+  {
+    "id": "FAQ-013",
+    "title": "Can I add subtasks to a task?",
+    "body": "Yes. Open a task and select Add Subtask. Subtasks help break work into smaller checklists and can be completed independently while keeping the parent task in progress until all subtasks are finished.",
+    "category": "tasks",
+    "last_updated": "2026-09-14"
+  },
+  {
+    "id": "FAQ-014",
+    "title": "Why is a task not showing on my board?",
+    "body": "A task may be filtered out by a view filter, hidden by a label filter, or assigned to a different project. Check the board filters and confirm the task belongs to the current project and has not been archived or completed with hidden completed tasks settings enabled.",
+    "category": "tasks",
+    "last_updated": "2026-08-24"
+  },
+  {
+    "id": "FAQ-015",
+    "title": "How do I set a recurring task?",
+    "body": "Open the task details, choose Repeat, and select a pattern such as daily, weekly, or monthly. Recurring tasks automatically create new instances on the selected schedule and preserve the same assignee and notes.",
+    "category": "tasks",
+    "last_updated": "2026-06-29"
+  },
+  {
+    "id": "FAQ-016",
+    "title": "How do I create a milestone?",
+    "body": "Go to the project timeline and choose Add Milestone. Enter a title, target date, and optional description. Milestones appear on the project roadmap and help align team deadlines.",
+    "category": "planning",
+    "last_updated": "2026-08-30"
+  },
+  {
+    "id": "FAQ-017",
+    "title": "Can I link tasks to a milestone?",
+    "body": "Yes. Edit the task and choose the milestone field, or drag tasks onto a milestone in the timeline view. Linking tasks shows which work items are associated with a delivery goal or launch date.",
+    "category": "planning",
+    "last_updated": "2026-07-09"
+  },
+  {
+    "id": "FAQ-018",
+    "title": "How do I use labels in Northstar?",
+    "body": "Create labels from Settings > Labels and assign them to tasks, projects, or comments. Labels help you filter work by priority, department, or client. You can customize the label color and make it visible across the workspace.",
+    "category": "organization",
+    "last_updated": "2026-09-22"
+  },
+  {
+    "id": "FAQ-019",
+    "title": "What is the difference between priority and urgency?",
+    "body": "Priority reflects business importance, while urgency is based on the due date or deadline. A task can be high priority but not urgent, or urgent but lower priority depending on the business context.",
+    "category": "tasks",
+    "last_updated": "2026-08-04"
+  },
+  {
+    "id": "FAQ-020",
+    "title": "How can I export project tasks to CSV?",
+    "body": "Open the project report view and select Export CSV. The file contains task titles, assignees, due dates, status, labels, and custom fields. CSV exports are available for active and archived projects based on admin permissions.",
+    "category": "reports",
+    "last_updated": "2026-09-05"
+  },
+  {
+    "id": "FAQ-021",
+    "title": "How do I export a project to PDF?",
+    "body": "Use the project overview page and choose Export > PDF. This generates a printable summary of milestones, task statuses, and comments for stakeholder review. Exports can be downloaded from the activity feed.",
+    "category": "reports",
+    "last_updated": "2026-08-17"
+  },
+  {
+    "id": "FAQ-022",
+    "title": "How do I filter tasks by assignee and status?",
+    "body": "Select the Filter icon in any list or board view. Add filters for Assignee, Status, Due date, and Label. Northstar keeps the filter settings saved within the project view until you clear them.",
+    "category": "reports",
+    "last_updated": "2026-06-25"
+  },
+  {
+    "id": "FAQ-023",
+    "title": "Why are my notifications not arriving?",
+    "body": "Check notification settings in your profile and ensure email notifications are enabled for the relevant project activity. Also confirm your email address is verified and that your inbox is not filtering messages as spam.",
+    "category": "notifications",
+    "last_updated": "2026-09-12"
+  },
+  {
+    "id": "FAQ-024",
+    "title": "My email reminders stopped sending",
+    "body": "This usually happens when a user disables reminder emails or when the project is set to quiet hours. Review profile preferences and workspace notification rules. If delivery is still not working, try enabling daily digests to confirm the issue is not caused by a filter rule.",
+    "category": "notifications",
+    "last_updated": "2026-08-05"
+  },
+  {
+    "id": "FAQ-025",
+    "title": "How do I enable desktop push notifications?",
+    "body": "Open the browser or desktop app notification permissions and allow Northstar. Then check your profile notification settings and enable push alerts for task updates, comments, and due date reminders.",
+    "category": "notifications",
+    "last_updated": "2026-07-14"
+  },
+  {
+    "id": "FAQ-026",
+    "title": "How do I integrate with Slack?",
+    "body": "Go to Settings > Integrations, select Slack, and authorize the workspace. Once connected, task updates and mention notifications can be sent to a chosen channel. Admin approval may be required in larger workspaces.",
+    "category": "integrations",
+    "last_updated": "2026-08-19"
+  },
+  {
+    "id": "FAQ-027",
+    "title": "How do I disconnect a Slack integration?",
+    "body": "Open Settings > Integrations > Slack and select Disconnect. Disconnecting removes future notifications but does not delete existing workspace data. You can reconnect later without losing historic task metadata.",
+    "category": "integrations",
+    "last_updated": "2026-09-20"
+  },
+  {
+    "id": "FAQ-028",
+    "title": "Does Northstar support Microsoft Teams?",
+    "body": "Yes. Northstar supports Microsoft Teams for task mentions and channel notifications. You can connect the integration from Settings > Integrations and choose which project events should be posted.",
+    "category": "integrations",
+    "last_updated": "2026-06-17"
+  },
+  {
+    "id": "FAQ-029",
+    "title": "Can I connect Google Calendar to my project deadlines?",
+    "body": "Yes. Open Settings > Integrations > Google Calendar and authorize access. Then select the project or team calendars to sync so due dates and milestones appear in the calendar context.",
+    "category": "integrations",
+    "last_updated": "2026-07-28"
+  },
+  {
+    "id": "FAQ-030",
+    "title": "What is the API usage limit?",
+    "body": "The API allows 3,000 requests per minute per workspace on the standard plan. Enterprise customers can request higher rate limits. If your application exceeds the cap, you may see 429 rate-limit responses until the quota resets.",
+    "category": "developer",
+    "last_updated": "2026-08-06"
+  },
+  {
+    "id": "FAQ-031",
+    "title": "How do I generate an API key?",
+    "body": "Navigate to Settings > Developer > API Keys, choose Create new key, and copy the secret immediately. API keys are only shown once, and you should rotate them if they are exposed or shared accidentally.",
+    "category": "developer",
+    "last_updated": "2026-09-09"
+  },
+  {
+    "id": "FAQ-032",
+    "title": "Why am I getting a 401 error from the API?",
+    "body": "A 401 typically means the API key is missing, expired, or invalid. Recreate the key in Settings > Developer > API Keys and ensure you place it in the Authorization header exactly as documented.",
+    "category": "developer",
+    "last_updated": "2026-08-01"
+  },
+  {
+    "id": "FAQ-033",
+    "title": "How do I enable SSO for my workspace?",
+    "body": "Workspace admins can enable SSO from Settings > Security > SSO. Northstar supports SAML and OIDC providers. Mapping user groups to workspace roles may require administrator setup in the external identity provider.",
+    "category": "security",
+    "last_updated": "2026-09-17"
+  },
+  {
+    "id": "FAQ-034",
+    "title": "How do I reset a user’s password as an admin?",
+    "body": "As a workspace admin, open Members, select the user, and choose Reset password. The user receives a reset email and must set a new password on their next sign-in. This action does not expose the old password.",
+    "category": "security",
+    "last_updated": "2026-09-03"
+  },
+  {
+    "id": "FAQ-035",
+    "title": "What happens when I deactivate a user?",
+    "body": "Deactivated users lose access immediately and cannot sign in. Their tasks and comments remain in the project history, but they no longer receive notifications or have access to private project data.",
+    "category": "security",
+    "last_updated": "2026-08-11"
+  },
+  {
+    "id": "FAQ-036",
+    "title": "How do I update my billing plan?",
+    "body": "Go to Settings > Billing and choose Upgrade or Downgrade. The change applies immediately, and any prorated adjustment is reflected on the next invoice. You can also review seats, renewal date, and payment methods there.",
+    "category": "billing",
+    "last_updated": "2026-09-28"
+  },
+  {
+    "id": "FAQ-037",
+    "title": "Why was I charged twice?",
+    "body": "Double charges can happen when a payment method is retried after a failed attempt or when a recently changed billing plan resets on the renewal date. Check your invoice history and contact support with your workspace ID if the amount still appears duplicated.",
+    "category": "billing",
+    "last_updated": "2026-08-27"
+  },
+  {
+    "id": "FAQ-038",
+    "title": "How do I cancel my subscription?",
+    "body": "Open Settings > Billing > Cancel Plan. Northstar keeps the workspace active until the end of the current billing period, and you can export data before the account is fully closed. Canceled plans lose premium features at renewal.",
+    "category": "billing",
+    "last_updated": "2026-08-15"
+  },
+  {
+    "id": "FAQ-039",
+    "title": "Can I add extra team seats later?",
+    "body": "Yes. Workspace admins can add seats at any time from Billing > Seats. Additional seats are prorated based on the remaining billing cycle. You can also remove seats when team members leave the workspace.",
+    "category": "billing",
+    "last_updated": "2026-09-23"
+  },
+  {
+    "id": "FAQ-040",
+    "title": "Why is the board not loading?",
+    "body": "This can happen when a browser session is stale, when a project contains a large number of tasks, or when a temporary backend issue occurs. Refresh the page, clear stale browser cache, or ask an admin to verify project permissions and health status.",
+    "category": "bugs",
+    "last_updated": "2026-08-20"
+  },
+  {
+    "id": "FAQ-041",
+    "title": "The task comments are not updating in real time",
+    "body": "Real-time comments depend on your browser connection and project permissions. Reload the page, ensure your internet connection is stable, and confirm the project is not in read-only mode. If the issue persists, contact support with the project URL and timestamp.",
+    "category": "bugs",
+    "last_updated": "2026-06-21"
+  },
+  {
+    "id": "FAQ-042",
+    "title": "Why are attachments not uploading?",
+    "body": "Files larger than 25 MB are rejected by default, and some browsers block upload prompts if the page is in a restricted context. Check the file size, file type, and browser permissions. If a file is still blocked, compress it or try the upload again from the desktop app.",
+    "category": "bugs",
+    "last_updated": "2026-09-30"
+  },
+  {
+    "id": "FAQ-043",
+    "title": "Can I recover deleted tasks after 30 days?",
+    "body": "Deleted tasks remain in the recycle bin for 30 days for project admins. After that, the task is permanently removed from the workspace. If the task is older than 30 days, we cannot restore it from the application.",
+    "category": "projects",
+    "last_updated": "2026-09-24"
+  },
+  {
+    "id": "FAQ-044",
+    "title": "How do I restore an archived project?",
+    "body": "Open the project archive list from the dashboard, select the archived project, and choose Restore. Only workspace admins or the project owner can restore an archived workspace item unless a custom role grants permission.",
+    "category": "projects",
+    "last_updated": "2026-07-24"
+  },
+  {
+    "id": "FAQ-045",
+    "title": "How can I change the due date on multiple tasks at once?",
+    "body": "Select multiple tasks in the board or list view, choose Bulk Edit, and update the due date field. Bulk edits apply to every selected task and are useful for rescheduling a sprint or marketing launch.",
+    "category": "tasks",
+    "last_updated": "2026-09-15"
+  }
+]
