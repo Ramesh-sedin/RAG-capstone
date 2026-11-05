@@ -37,6 +37,10 @@ def _needs_abstention(question: str, context: list[dict[str, Any]]) -> bool:
             ),
         ),
         (
+            any(term in q_lower for term in ["picture", "photo", "avatar", "profile image"]),
+            not any(term in evidence_text for term in ["picture", "photo", "avatar", "profile image"]),
+        ),
+        (
             "recover" in q_lower and "workspace" in q_lower and "permanently" in q_lower,
             "workspace" not in evidence_text or "permanently" not in evidence_text,
         ),

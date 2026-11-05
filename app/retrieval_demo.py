@@ -29,6 +29,9 @@ def rewrite_query(query_text: str) -> str:
     if "billing" in lowered or "invoice" in lowered or "charged" in lowered:
         return f"{query_text} billing invoice subscription payment"
 
+    if "picture" in lowered or "photo" in lowered or "avatar" in lowered or "profile image" in lowered:
+        return f"{query_text} profile photo avatar image account settings"
+
     return query_text
 
 

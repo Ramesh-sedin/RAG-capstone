@@ -42,7 +42,7 @@ class QueryResponse(BaseModel):
 
 @app.get("/health")
 async def health() -> dict[str, str]:
-    return {"status": "ok", "qdrant_url": QDRANT_URL}
+    return {"status": "success", "qdrant_url": QDRANT_URL}
 
 
 async def stream_answer(text: str):
@@ -87,5 +87,4 @@ async def ingest(entry: EntryRequest) -> dict[str, Any]:
 
 if __name__ == "__main__":
     import uvicorn
-
     uvicorn.run("app.service:app", host="0.0.0.0", port=8000, reload=True)
