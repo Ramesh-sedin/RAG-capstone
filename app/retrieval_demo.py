@@ -47,7 +47,13 @@ def raw_similarity_search(query_text: str, category: str | None = None, limit: i
     model = SentenceTransformer(MODEL_NAME)
     query_vector = model.encode(query_text, convert_to_numpy=True).tolist()
 
-    extra: dict[str, Any] = {"collection_name": COLLECTION_NAME, "query": query_vector, "limit": limit, "with_payload": True}
+    extra: dict[str, Any] = {
+        "collection_name": COLLECTION_NAME, 
+        "query": query_vector, 
+        "limit": limit, 
+        "with_payload": True
+    }
+    
     category_filter = build_category_filter(category)
     if category_filter is not None:
         extra["query_filter"] = category_filter

@@ -45,29 +45,41 @@ def load_corpus(path: Path) -> list[dict[str, Any]]:
     return data
 
 
-def split_faq_text(title: str, body: str) -> list[str]:
-    """FAQ entries are short and self-contained, so the default strategy is one chunk per entry.
-    If a body becomes unusually long, we split only at sentence boundaries to avoid shattering
-    the answer into fragments that lose context.
-    """
+def split_faq_text(title: str, body: str, tokenizer: Any, max_tokens: int = 256) -> list[str]:
+    """Split FAQ text so each chunk fits the embedding model's token limit."""
     combined = f"{title}. {body}"
     cleaned = clean_text(combined)
-
-    if len(cleaned) <= 500:
-        return [cleaned]
-
+    # Count special tokens too, as the model does. Leave room under the configured limit
+    # for tokenizer/model variations and ensure an oversized sentence is split as well.
+    chunk_limit = max_tokens - 2
     sentences = re.split(r"(?<=[.!?])\s+", cleaned)
     chunks: list[str] = []
     current = ""
 
     for sentence in sentences:
-        candidate = f"{current} {sentence}".strip()
-        if len(candidate) <= 500:
-            current = candidate
-        else:
-            if current:
-                chunks.append(clean_text(current))
-            current = clean_text(sentence)
+        words = sentence.split()
+        # A single very long sentence still needs token-bounded pieces.
+        sentence_parts: list[str] = []
+        part = ""
+        for word in words:
+            candidate = f"{part} {word}".strip()
+            if len(tokenizer.encode(candidate, add_special_tokens=True)) <= chunk_limit:
+                part = candidate
+            else:
+                if part:
+                    sentence_parts.append(part)
+                part = word
+        if part:
+            sentence_parts.append(part)
+
+        for part in sentence_parts:
+            candidate = f"{current} {part}".strip()
+            if len(tokenizer.encode(candidate, add_special_tokens=True)) <= chunk_limit:
+                current = candidate
+            else:
+                if current:
+                    chunks.append(current)
+                current = part
 
     if current:
         chunks.append(clean_text(current))
@@ -75,6 +87,34 @@ def split_faq_text(title: str, body: str) -> list[str]:
     return chunks or [cleaned]
 
 
+# def split_faq_text(title: str, body: str) -> list[str]:
+#     """FAQ entries are short and self-contained, so the default strategy is one chunk per entry.
+#     If a body becomes unusually long, we split only at sentence boundaries to avoid shattering
+#     the answer into fragments that lose context.
+#     """
+#     combined = f"{title}. {body}"
+#     cleaned = clean_text(combined)
+
+#     if len(cleaned) <= 500:
+#         return [cleaned]
+
+#     sentences = re.split(r"(?<=[.!?])\s+", cleaned)
+#     chunks: list[str] = []
+#     current = ""
+
+#     for sentence in sentences:
+#         candidate = f"{current} {sentence}".strip()
+#         if len(candidate) <= 500:
+#             current = candidate
+#         else:
+#             if current:
+#                 chunks.append(clean_text(current))
+#             current = clean_text(sentence)
+
+#     if current:
+#         chunks.append(clean_text(current))
+
+#     return chunks or [cleaned]
 def build_point_payload(entry: dict[str, Any], chunk_index: int, chunk_text: str) -> dict[str, Any]:
     return {
         "source_id": entry["id"],
@@ -141,7 +181,7 @@ def run_ingestion() -> int:
 
     points: list[PointStruct] = []
     for entry in entries:
-        chunks = split_faq_text(entry["title"], entry["body"])
+        chunks = split_faq_text(entry["title"], entry["body"], model.tokenizer)
         for index, chunk in enumerate(chunks):
             encoded = model.encode(chunk, convert_to_numpy=True)
             payload = build_point_payload(entry, index, chunk)
@@ -172,20 +212,12 @@ def upsert_single_entry(entry: dict[str, Any], client: QdrantClient | None = Non
     ensure_collection(client, model.get_embedding_dimension())
 
     text = clean_text(f"{entry['title']}. {entry['body']}")
-    payload = {
-        "source_id": entry["id"],
-        "title": entry["title"],
-        "category": entry["category"],
-        "last_updated": entry["last_updated"],
-        "chunk_index": 0,
-        "text": text,
-    }
     vector = model.encode(text, convert_to_numpy=True).tolist()
 
     point = PointStruct(
         id=stable_point_id(entry["id"], 0),
         vector=vector,
-        payload=payload,
+        payload = build_point_payload(entry, 0, text)
     )
     client.upsert(collection_name=COLLECTION_NAME, wait=True, points=[point])
 
@@ -197,5 +229,15 @@ def upsert_single_entry(entry: dict[str, Any], client: QdrantClient | None = Non
     }
 
 
+# def print_chunks(path: Path = CORPUS_PATH) -> None:
+#     """Print FAQ text chunks for quick local testing."""
+#     for entry in load_corpus(path):
+#         print(f"\n{entry['id']} - {entry['title']}")
+#         chunks = split_faq_text(entry["title"], entry["body"])
+#         for index, chunk in enumerate(chunks):
+#             print(f"[Chunk {index}] {chunk}")
+
+
 if __name__ == "__main__":
+    # print_chunks()
     run_ingestion()
